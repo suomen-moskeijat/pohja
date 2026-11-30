@@ -3063,6 +3063,29 @@
       ],
       "versio": 1,
       "lisatty": "2026-11-30"
+    },
+    {
+      "id": "rukousajat-fi-uudelleenyritys",
+      "otsikko": "rukousajat.fi:n ajat päivittyvät luotettavasti",
+      "alue": "sivut",
+      "kuvaus": "rukousajat.fi antoi joskus oikean sivun sijaan bottisuojauksen odotussivun (One moment, please...), kun rakennusajo haki Helsingin, Vantaan ja Espoon ajat samaan aikaan. Silloin noin 25 moskeijan ajat jäivät sillä kertaa päivittymättä (vanhat ajat jäivät sivulle). Nyt rukousajat.fi haetaan kerran kaikille kaupungeille (sama Helsingin aikataulu), ja odotussivu tai katkennut yhteys yritetään uudelleen tauon jälkeen. Vajaata aikataulua ei hyväksytä koskaan.",
+      "aloitus": "Avaa rakennusajon viimeisimmät ajot GitHub Actionsissa (linkki alla).",
+      "kohdat": [
+        "Haku-rivillä lukee rukousajat … moskeijaa, 2 lähdettä, eikä lähdettä ei vastannut -mainintaa (useassa peräkkäisessä ajossa) — Missä: GitHub Actions: Rakennusajo → ajo → rakenna → Haku",
+        "Pääkaupunkiseudun moskeijan sivulla rukousajat ovat samat kuin rukousajat.fi:ssä tänään — Missä: esim. testimoskeijan Rukousajat-sivu ja rukousajat.fi"
+      ],
+      "linkit": [
+        {
+          "nimi": "GitHub Actions: Rakennusajo",
+          "url": "https://github.com/suomen-moskeijat/pohja/actions/workflows/rakennusajo.yml"
+        },
+        {
+          "nimi": "rukousajat.fi",
+          "url": "https://www.rukousajat.fi/"
+        }
+      ],
+      "versio": 1,
+      "lisatty": "2026-11-30"
     }
   ]
 }

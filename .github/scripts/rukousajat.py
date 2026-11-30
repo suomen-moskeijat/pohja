@@ -43,6 +43,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -461,13 +462,27 @@ def jasenna_rukousajat_fi(js, tanaan=None, kuukausia=13):
     return paivat
 
 
+# rukousajat.fi:n palvelin antaa joskus oikean sivun sijaan bottisuojauksen odotussivun ("One moment, please..."), varsinkin kun
+# sille tulee monta pyyntöä yhtä aikaa. Silloin haku yritetään uudelleen tauon jälkeen (tauko kasvaa: ODOTUS, 2 × ODOTUS …).
+RUKOUSAJAT_YRITYKSET = 4
+RUKOUSAJAT_ODOTUS = float(os.environ.get("RUKOUSAJAT_ODOTUS", "15"))  # s (testit: 0)
+
+
 def rukousajat_fi(_kaupunki, kuukausia=13):
-    """{'VVVV-KK-PP': rivi} rukousajat.fi:n Helsingin vuosiaikataulusta.
+    """{'VVVV-KK-PP': rivi} rukousajat.fi:n Helsingin vuosiaikataulusta (sama kaikille kaupungeille, ks. ryhma).
 
     Sivusto ei tarjoa rajapintaa: aikataulu (365 päivää, avain PPKK) on sen
-    sovelluksen JavaScript-tiedostossa, josta se luetaan joka ajossa."""
-    polku = rukousajat_fi_sovellus(hae(RUKOUSAJAT_OSOITE + "/").decode("utf-8", "replace"))
-    return jasenna_rukousajat_fi(hae(RUKOUSAJAT_OSOITE + polku).decode("utf-8", "replace"), kuukausia=kuukausia), []
+    sovelluksen JavaScript-tiedostossa, josta se luetaan joka ajossa. Odotussivu tai katkennut yhteys yritetään
+    uudelleen (RUKOUSAJAT_YRITYKSET); vajaata aikataulua ei koskaan hyväksytä (jasenna_rukousajat_fi)."""
+    for yritys in range(RUKOUSAJAT_YRITYKSET):
+        try:
+            polku = rukousajat_fi_sovellus(hae(RUKOUSAJAT_OSOITE + "/").decode("utf-8", "replace"))
+            return jasenna_rukousajat_fi(hae(RUKOUSAJAT_OSOITE + polku).decode("utf-8", "replace"), kuukausia=kuukausia), []
+        except (Muoto, OSError) as e:  # odotussivu (ei sovellustiedostoa / vajaa aikataulu) tai verkkovirhe
+            if yritys == RUKOUSAJAT_YRITYKSET - 1:
+                raise
+            print(f"rukousajat.fi: yritys {yritys + 1} epäonnistui ({type(e).__name__}: {e}), uusi yritys", file=sys.stderr)
+            time.sleep(RUKOUSAJAT_ODOTUS * (yritys + 1))
 
 
 # ---------------------------------------------------------------- tallennus
@@ -600,10 +615,11 @@ def jasenna_tiedosto(lahde, polku, tanaan=None):
 
 # ---------------------------------------------------------------- haku ja käsittely
 def ryhma(lahde, tunnus, lisa):
-    """Yhteisen haun avain (rakennusajo, hallinta#45): moskeijat, joilla on sama lähde ja tunnus (rukousajat.fi: sama
-    kaupunki, Masjidbox: sama tunnus ja rajapinnan tunnus), haetaan kerran. Jokainen moskeija käyttää silti omaa lähdettään."""
+    """Yhteisen haun avain (rakennusajo, hallinta#45): moskeijat, joilla on sama lähde ja tunnus (Masjidbox: sama tunnus ja
+    rajapinnan tunnus), haetaan kerran. rukousajat.fi:llä on yksi (Helsingin) aikataulu kaikille kaupungeille, joten se haetaan
+    kerran kaikille: rinnakkaiset haut laukaisivat sen bottisuojauksen. Jokainen moskeija käyttää silti omaa lähdettään."""
     if lahde == "rukousajat":
-        return (lahde, str(tunnus or "").strip().lower())
+        return (lahde,)
     return (lahde, str(tunnus or ""), (lisa or {}).get("masjidbox_id", "") if lahde == "masjidbox" else "")
 
 
