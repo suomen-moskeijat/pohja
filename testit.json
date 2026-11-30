@@ -3043,6 +3043,26 @@
       ],
       "versio": 1,
       "lisatty": "2026-11-27"
+    },
+    {
+      "id": "huomautukset-sivun-kielet",
+      "otsikko": "Yleiskatsauksen huomautukset vain sivun kielistä",
+      "alue": "paneeli",
+      "kuvaus": "Kun moskeija poistaa kielen sivultaan (Asetukset → Kielet), Yleiskatsauksen Huomautukset eivät enää muistuta sen kielen tarkistamattomista tekoälykäännöksistä (etusivu, palvelut, tapahtumat, tiedotteet, omat sivut). Ylläpitäjä näkee sivupohjan tarkistamattomista kielistä vain ne, jotka ovat tällä sivulla käytössä. Käännösmerkinnät jäävät tallennettuihin tietoihin, joten kun kielen ottaa takaisin, huomautukset palaavat.",
+      "aloitus": "Kirjaudu testipaneeliin ylläpitäjänä ja avaa testimoskeija.",
+      "kohdat": [
+        "Ota testimoskeijalle kieleksi suomi, englanti ja somali ja tallenna; Yleiskatsauksen Huomautuksissa tekoälykäännöksen kohdassa näkyvät englanti ja somali — Missä: Testipaneeli → testimoskeija → Asetukset → Kielet, sitten Koti",
+        "Poista somali ja tallenna; Huomautuksissa ei enää mainita somalia (ei tekoälykäännöksissä eikä Kieli somali: sivupohjan tekstit tarkistamatta), englanti näkyy edelleen — Missä: Testipaneeli → testimoskeija → Koti",
+        "Ota somali takaisin; somalin huomautukset palaavat — Missä: Testipaneeli → testimoskeija → Asetukset → Kielet, sitten Koti"
+      ],
+      "linkit": [
+        {
+          "nimi": "Testipaneeli: testimoskeija",
+          "url": "https://hallinta-testi.suomenmoskeijat.fi/#/m/testimoskeija"
+        }
+      ],
+      "versio": 1,
+      "lisatty": "2026-11-30"
     }
   ]
 }
