@@ -213,7 +213,7 @@ def jasenna_masjidbox_api(d):
         rivi = dict(rivi_tyhja(), auringonnousu=hhmm(p.get("sunrise")))
         for n in VARSINAISET:
             x = pr.get(n) or {}
-            rivi[n] = hhmm(x.get("adhan"))
+            rivi[n] = hhmm(x.get("athan") or x.get("adhan"))  # rajapinta: athan (dokumentaation adhan käy myös)
             rivi["iqamah_" + n] = hhmm(x.get("iqamah"))
         jumuah = p.get("jumuah") or []
         if jumuah and re.match(r"^\d{1,2}:\d{2}$", jumuah[0] or ""):

@@ -3086,6 +3086,30 @@
       ],
       "versio": 1,
       "lisatty": "2026-11-30"
+    },
+    {
+      "id": "masjidbox-rajapinta-athan",
+      "otsikko": "Masjidboxin rajapinnan ajat näkyvät sivulla",
+      "alue": "sivut ja paneeli",
+      "kuvaus": "Masjidboxin rajapinta antaa adhan-ajan kentässä athan (dokumentaatiossa adhan). Paneeli ja rakennusajo lukivat vain adhan-kenttää, joten rajapinnan kautta valitun moskeijan ajat hylättiin (Aikoja ei löytynyt: lähteessä on kelvoton kellonaika). Nyt molemmat kentät käyvät. Perjantaina Masjidboxin Jumua-aika näkyy Dhuhrin paikalla Jumuana.",
+      "aloitus": "Kirjaudu tuotannon paneeliin ylläpitäjänä ja avaa Masjid Sunnah Helsinki.",
+      "kohdat": [
+        "Rukousajat-sivulla Masjidbox-moskeija on valittu (msj_…) eikä punaista Aikoja ei löytynyt -ilmoitusta ole; esikatselu näyttää tämän päivän ajat — Missä: Paneeli → Masjid Sunnah → Rukousajat",
+        "Sivun rukousajat ovat samat kuin Masjidboxissa, ja niiden alla on Prayer times provided by Masjidbox · Report an error — Missä: Masjid Sunnahin sivu (luonnoslinkki) → Rukousajat",
+        "Kuukauden aikataulussa on ajat myös ensi kuulle (rajapinta antaa kuluvan ja seuraavan kuukauden) — Missä: Masjid Sunnahin sivu → Rukousajat → kuukausi"
+      ],
+      "linkit": [
+        {
+          "nimi": "Paneeli: Masjid Sunnah, Rukousajat",
+          "url": "https://hallinta.suomenmoskeijat.fi/#/m/masjid-sunnah/sivut/rukousajat"
+        },
+        {
+          "nimi": "Masjidbox: Masjid Sunnah",
+          "url": "https://masjidbox.com/prayer-times/masjid-sunnah-helsinki"
+        }
+      ],
+      "versio": 1,
+      "lisatty": "2026-11-30"
     }
   ]
 }
