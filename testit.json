@@ -3110,6 +3110,29 @@
       ],
       "versio": 1,
       "lisatty": "2026-11-30"
+    },
+    {
+      "id": "haetut-ajat-voittavat-sisallon",
+      "otsikko": "Sivulla tuoreet rukousajat, ei vanhasta julkaisusta siirrettyjä",
+      "alue": "sivut",
+      "kuvaus": "Vanhasta julkaisusta siirretyssä sisällössä oli mukana vanhat aikataulutiedostot ja haun tila. Rakennus kopioi ne tuoreiden haettujen aikojen päälle, joten esimerkiksi Masjid Sunnahin sivulla näkyi Fajrin iqamah 06.00 ja Ishan 17.55, vaikka Masjidboxissa ne ovat 07.30 ja 20.00. Nyt haetun lähteen (Masjidbox, Mawaqit, rukousajat.fi) moskeijalla sivulla näkyvät aina haetut ajat ja haun tila; itse ylläpidetty taulukko tulee edelleen sisällöstä.",
+      "aloitus": "Avaa Masjid Sunnahin sivun Rukousajat (luonnoslinkki paneelista: Asetukset → Sivun tila) ja Masjidboxin aikataulu rinnakkain.",
+      "kohdat": [
+        "Tämän päivän adhan- ja iqamah-ajat ovat samat kuin Masjidboxissa (esim. Fajrin iqamah) — Missä: Masjid Sunnahin sivu → Rukousajat ja Masjidbox (linkki alla)",
+        "Pääkaupunkiseudun moskeijan sivulla ajat ovat samat kuin rukousajat.fi:ssä — Missä: esim. testimoskeijan Rukousajat ja rukousajat.fi"
+      ],
+      "linkit": [
+        {
+          "nimi": "Masjidbox: Masjid Sunnah",
+          "url": "https://masjidbox.com/prayer-times/masjid-sunnah-helsinki"
+        },
+        {
+          "nimi": "Paneeli: Masjid Sunnah",
+          "url": "https://hallinta.suomenmoskeijat.fi/#/m/masjid-sunnah"
+        }
+      ],
+      "versio": 1,
+      "lisatty": "2026-11-30"
     }
   ]
 }

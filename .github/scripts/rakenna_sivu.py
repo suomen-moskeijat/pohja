@@ -121,6 +121,28 @@ def kopioi_haetut(lahde, kohde):
                 shutil.copytree(a, b)
 
 
+def haetut_voittavat(haetut, sisalto, sivu):
+    """Haetut tiedot sisällön päälle: sisältökansiossa voi olla vanhoja haettuja tiedostoja (esim. vanhasta julkaisusta siirretyt
+    _data/aikataulut ja _data/haku), jotka muuten peittäisivät tuoreet. Haetun lähteen moskeijan aikataulukansio korvataan
+    kokonaan (sisällön vanhat tulevat kuukaudet pois); oman taulukon (lähde taulukko) aikataulut tulevat sisällöstä.
+    Muut haetut tiedostot (haun tila, somet, Mawaqitin kuvat) kirjoitetaan sisällön samannimisten päälle."""
+    import rukousajat  # sama kansio (rakennusajo ja vanha julkaisu)
+    haetut_slugit = {m[0] for m in rukousajat.moskeijat(sisalto)}
+    for slug in haetut_slugit:
+        a = os.path.join(haetut, "_data", "aikataulut", slug)
+        if os.path.isdir(a):
+            b = os.path.join(sivu, "_data", "aikataulut", slug)
+            shutil.rmtree(b, ignore_errors=True)
+            shutil.copytree(a, b)
+    for kuvio in HAETUT:
+        if kuvio == "_data/aikataulut":
+            continue
+        for a in glob.glob(os.path.join(haetut, kuvio)):
+            b = os.path.join(sivu, os.path.relpath(a, haetut))
+            if os.path.isdir(a):
+                shutil.copytree(a, b, dirs_exist_ok=True)
+
+
 def assetversio(kansio):
     """Lyhyt tiiviste kansion tiedostoista (polku ja sisältö)."""
     h = hashlib.sha256()
@@ -185,6 +207,8 @@ def main():
         if a.haetut and os.path.isdir(a.haetut):
             kopioi_haetut(os.path.abspath(a.haetut), sivu)
         kopioi(sisalto, sivu, {".git", ".github", "_config.yml"})
+        if a.haetut and os.path.isdir(a.haetut):
+            haetut_voittavat(os.path.abspath(a.haetut), sisalto, sivu)
         # Lasten opetus siirretty tavalliseksi palveluksi (paneeli): moskeijan palvelusivu korvaa pohjan vanhan sivun
         if os.path.isfile(os.path.join(sivu, "_palvelut", "lasten-opetus.md")):
             try: os.remove(os.path.join(sivu, "palvelut", "lasten-opetus.html"))
