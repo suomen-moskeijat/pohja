@@ -3133,6 +3133,26 @@
       ],
       "versio": 1,
       "lisatty": "2026-11-30"
+    },
+    {
+      "id": "lahdetarkistus-ilman-masjidbox-sivua",
+      "otsikko": "Lähdetarkistus ei enää hälytä Masjidboxin julkisesta sivusta",
+      "alue": "paneeli",
+      "kuvaus": "Masjidboxin julkinen rukousaikasivu on nyt bottisuojan takana, joten automaattinen haku saa aina virheen 403. Päivittäinen lähdetarkistus haki sitä ja lähetti joka yö turhan hälytyksen. Nyt Masjidbox tarkistetaan vain virallisesta rajapinnasta, jota Masjidbox-moskeijat käyttävät. Mawaqitin ja rukousajat.fi:n tarkistus pysyy ennallaan, joten Mawaqitin hälytys näkyy edelleen, kunnes sen haku korjataan.",
+      "aloitus": "Kirjaudu testipaneeliin ylläpitäjänä ja avaa Ylläpito → Valvonta.",
+      "kohdat": [
+        "Lähteiden tarkistuksen listassa ei ole riviä \"Masjidbox, julkinen sivu\" — Missä: Ylläpito → Valvonta → Rukousajat → Lähteiden muoto → Tarkista lähteet nyt",
+        "Masjidbox, rajapinta ja rukousajat.fi näkyvät toimivina — Missä: Ylläpito → Valvonta → Rukousajat → Lähteiden muoto",
+        "Mawaqit näkyy edelleen virheenä (sen aikataulu on salattu; odotettu) — Missä: Ylläpito → Valvonta → Rukousajat → Lähteiden muoto"
+      ],
+      "linkit": [
+        {
+          "nimi": "Testipaneeli: Valvonta",
+          "url": "https://hallinta-testi.suomenmoskeijat.fi/#/yllapito/valvonta"
+        }
+      ],
+      "versio": 1,
+      "lisatty": "2026-12-14"
     }
   ]
 }
